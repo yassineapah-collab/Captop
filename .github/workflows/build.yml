@@ -7,7 +7,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-            - run: unzip -o files.zip && unzip -o project.zip
+      - run: |
+          for z in *.zip; do unzip -o "$z"; done
+          if [ -f project.zip ]; then unzip -o project.zip; fi
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
